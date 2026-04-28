@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mat Intel AI — AI-Powered Materials Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f1117;
+    --ink-muted: #5a5f6e;
+    --ink-faint: #a0a6b5;
+    --bg: #f7f6f2;
+    --bg-white: #ffffff;
+    --accent: #1d9e75;
+    --accent-light: #e1f5ee;
+    --accent-dark: #085041;
+    --border: rgba(15,17,23,0.10);
+    --border-strong: rgba(15,17,23,0.18);
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,246,242,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between; height: 60px;
+  }
+  .nav-logo { font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; letter-spacing: -0.3px; color: var(--ink); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { font-size: 13px; background: var(--ink); color: #fff; padding: 8px 18px; border-radius: 40px; text-decoration: none; font-weight: 500; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--accent-dark); }
+
+  .hero {
+    padding: 7rem 2rem 5rem;
+    max-width: 860px; margin: 0 auto; text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent-dark);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 40px; margin-bottom: 2rem;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  h1 {
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.15; letter-spacing: -1px; color: var(--ink); margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 1.05rem; color: var(--ink-muted); max-width: 560px; margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.75; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--ink); color: #fff; padding: 13px 28px; border-radius: 40px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-outline { background: transparent; color: var(--ink); padding: 12px 28px; border-radius: 40px; font-size: 14px; font-weight: 400; text-decoration: none; border: 1px solid var(--border-strong); transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  .industries {
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    padding: 1.4rem 2rem;
+    display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    background: var(--bg-white);
+  }
+  .ind-label { font-size: 11px; color: var(--ink-faint); letter-spacing: 0.8px; text-transform: uppercase; }
+  .ind-item { font-size: 12px; color: var(--ink-muted); font-weight: 500; letter-spacing: 0.3px; }
+
+  section { padding: 5rem 2rem; max-width: 1020px; margin: 0 auto; }
+  .section-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.75rem; }
+  h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 0.75rem; }
+  .section-sub { color: var(--ink-muted); font-size: 1rem; font-weight: 300; max-width: 560px; line-height: 1.7; margin-bottom: 3rem; }
+
+  .offerings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .offering-card { background: var(--bg-white); padding: 2rem; transition: background 0.2s; }
+  .offering-card:hover { background: #f0faf6; }
+  .offering-icon { width: 38px; height: 38px; background: var(--accent-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+  .offering-icon svg { width: 18px; height: 18px; stroke: var(--accent-dark); fill: none; stroke-width: 1.8; }
+  .offering-card h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .offering-card p { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; }
+
+  .how-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+  .how-step { position: relative; padding-top: 0.5rem; }
+  .step-num { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 300; color: var(--accent-light); line-height: 1; margin-bottom: 0.75rem; }
+  .how-step h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .how-step p { font-size: 0.87rem; color: var(--ink-muted); line-height: 1.6; }
+
+  .domains-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1rem; }
+  .domain-pill {
+    padding: 8px 18px; border-radius: 40px;
+    border: 1px solid var(--border-strong);
+    font-size: 13px; color: var(--ink-muted);
+    background: var(--bg-white);
+    cursor: default;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .domain-pill:hover { background: var(--accent-light); color: var(--accent-dark); border-color: var(--accent); }
+
+  .services-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .service-card { background: var(--bg-white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+  .service-card.featured { background: var(--ink); color: #e8e6e0; }
+  .service-card.featured .service-label { color: #9fdfcb; }
+  .service-card.featured p { color: rgba(232,230,224,0.65); }
+  .service-label { font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+  .service-card h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .service-card p { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.65; }
+  .service-list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 6px; }
+  .service-list li { font-size: 0.87rem; display: flex; align-items: center; gap: 8px; }
+  .service-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .service-card.featured .service-list li { color: rgba(232,230,224,0.75); }
+  .service-card.featured .service-list li::before { background: #5dcaa5; }
+  @media (max-width: 620px) { .services-split { grid-template-columns: 1fr; } }
+
+  .cta-section {
+    background: var(--ink); color: #e8e6e0;
+    border-radius: 20px; padding: 4rem 3rem; text-align: center;
+    margin: 0 2rem 5rem;
+  }
+  .cta-section h2 { color: #f0eeea; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+  .cta-section p { color: rgba(232,230,224,0.6); margin-bottom: 2rem; font-size: 0.95rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .btn-white { background: #fff; color: var(--ink); padding: 13px 28px; border-radius: 40px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s; display: inline-block; }
+  .btn-white:hover { background: var(--accent-light); }
+
+  footer { border-top: 0.5px solid var(--border); padding: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer .logo { font-family: 'Fraunces', serif; font-weight: 600; font-size: 15px; color: var(--ink); }
+  footer .logo span { color: var(--accent); }
+  footer p { font-size: 12px; color: var(--ink-faint); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Mat Intel <span>AI</span></a>
+  <div class="nav-links">
+    <a href="#offerings">Solutions</a>
+    <a href="#domains">Industries</a>
+    <a href="#services">Services</a>
+  </div>
+  <a class="nav-cta" href="#contact">Request Demo</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">AI-powered materials intelligence</div>
+  <h1>Accelerate material<br/><em>discovery & design</em><br/>with AI</h1>
+  <p class="hero-sub">Domain-specific AI/ML tools that seamlessly integrate into your existing workflow — empowering researchers, engineers, and scientists to innovate faster.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#offerings">Explore Solutions</a>
+    <a class="btn-outline" href="#services">Our Services</a>
+  </div>
+</div>
+
+<div class="industries">
+  <span class="ind-label">Serving</span>
+  <span class="ind-item">Aerospace</span>
+  <span class="ind-item">·</span>
+  <span class="ind-item">Structural</span>
+  <span class="ind-item">·</span>
+  <span class="ind-item">Energy</span>
+  <span class="ind-item">·</span>
+  <span class="ind-item">Electronics</span>
+  <span class="ind-item">·</span>
+  <span class="ind-item">Healthcare</span>
+</div>
+
+<section id="offerings">
+  <p class="section-label">Core Offerings</p>
+  <h2>Your materials workflow,<br/>supercharged</h2>
+  <p class="section-sub">Material-agnostic, generalizable, and scalable AI/ML tools built for broad industrial adoption.</p>
+  <div class="offerings-grid">
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>AI Material Design</h3>
+      <p>Inverse design pipelines that generate novel material compositions meeting your target properties — in silico, at speed.</p>
+    </div>
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <h3>Process Optimization</h3>
+      <p>ML-driven optimization of synthesis and manufacturing processes — reduce trial cycles and reach target performance faster.</p>
+    </div>
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>Digital Twin Platform</h3>
+      <p>Virtual material representations that simulate real-world behavior, enabling predictive design before physical fabrication.</p>
+    </div>
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v6c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 11v6c0 1.66 4.03 3 9 3s9-1.34 9-3v-6"/></svg>
+      </div>
+      <h3>Materials Database</h3>
+      <p>Large-scale, curated material property databases designed as ready-to-use inputs for downstream ML pipelines.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--bg-white); max-width: 100%; padding: 5rem 2rem;">
+  <div style="max-width:1020px; margin:0 auto;">
+    <p class="section-label">How it works</p>
+    <h2>From data to discovery</h2>
+    <p class="section-sub">A streamlined path from your existing workflow to AI-assisted materials intelligence.</p>
+    <div class="how-wrap">
+      <div class="how-step">
+        <div class="step-num">01</div>
+        <h3>Integrate seamlessly</h3>
+        <p>Connect Mat Intel AI tools to your existing experimental or computational workflow via our APIs and SaaS platform.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">02</div>
+        <h3>Train on your data</h3>
+        <p>Domain-adapted models learn from your proprietary and open materials datasets for high-fidelity predictions.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">03</div>
+        <h3>Predict & optimize</h3>
+        <p>Run inverse design, property prediction, and process optimization at scale — cutting development cycles dramatically.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">04</div>
+        <h3>Validate & iterate</h3>
+        <p>Use digital twin simulations to validate virtually before committing lab resources, and feed results back into the model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="domains">
+  <p class="section-label">Industrial Domains</p>
+  <h2>Material-agnostic<br/>& broadly applicable</h2>
+  <p class="section-sub">Our solutions are built to generalize across material classes and industrial sectors — ensuring easy adoption wherever you work.</p>
+  <div class="domains-row">
+    <div class="domain-pill">Aerospace alloys</div>
+    <div class="domain-pill">Structural composites</div>
+    <div class="domain-pill">Energy storage</div>
+    <div class="domain-pill">Semiconductors</div>
+    <div class="domain-pill">Biomaterials</div>
+    <div class="domain-pill">Polymers</div>
+    <div class="domain-pill">Ceramics</div>
+    <div class="domain-pill">Coatings</div>
+    <div class="domain-pill">Battery materials</div>
+    <div class="domain-pill">Catalysts</div>
+    <div class="domain-pill">Thin films</div>
+  </div>
+</section>
+
+<section id="services" style="padding-top: 0;">
+  <p class="section-label">Services</p>
+  <h2>How we work with you</h2>
+  <p class="section-sub">From plug-and-play SaaS tools to deep-dive consultancy engagements.</p>
+  <div class="services-split">
+    <div class="service-card featured">
+      <p class="service-label">Core offering</p>
+      <h3>SaaS Platform</h3>
+      <p>Self-serve, subscription-based access to our full suite of AI/ML materials tools — designed for rapid onboarding and minimal setup.</p>
+      <ul class="service-list">
+        <li>Plug-in APIs for existing tools</li>
+        <li>No-code model configuration</li>
+        <li>Real-time property prediction</li>
+        <li>Materials database access</li>
+        <li>Collaborative workspace</li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1.5rem;">
+      <div class="service-card">
+        <p class="service-label">Expert engagement</p>
+        <h3>Consultancy</h3>
+        <p>Bespoke AI/ML model development, data pipeline design, and integration support for your specific materials challenges.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-label">Data products</p>
+        <h3>Materials Databases</h3>
+        <p>High-quality, large-scale property datasets curated and structured for direct use in ML training and inference pipelines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section" id="contact">
+  <p class="section-label" style="color:#9fdfcb; margin-bottom:0.75rem;">Get started</p>
+  <h2>Ready to accelerate your materials R&D?</h2>
+  <p>Join researchers and engineers using Mat Intel AI to discover, design, and optimize materials faster than ever.</p>
+  <a class="btn-white" href="mailto:hello@matintelai.com">Request a Demo</a>
+</div>
+
+<footer>
+  <span class="logo">Mat Intel <span>AI</span></span>
+  <p>© 2025 Mat Intel AI. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
